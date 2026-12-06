@@ -1,0 +1,14 @@
+{
+  "name": "Standard shoot",
+  "note": "Draft for stage 2 (folder templates). Not used by 0.1.",
+  "fields": ["job", "date", "camera"],
+  "offload_into": "{job}/01_Footage/{date}/{camera}",
+  "folders": [
+    "{job}/01_Footage",
+    "{job}/02_Audio",
+    "{job}/03_Proxies",
+    "{job}/04_Projects",
+    "{job}/05_Exports",
+    "{job}/06_Docs"
+  ]
+}

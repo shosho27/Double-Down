@@ -42,7 +42,7 @@ JUNK_NAMES = {".DS_Store", ".Spotlight-V100", ".Trashes", ".fseventsd",
 
 
 def _version() -> str:
-    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
     try:
         return (base / "VERSION").read_text().strip()
     except OSError:
@@ -488,9 +488,10 @@ def self_check() -> int:
 
 def main(argv: Optional[list[str]] = None) -> int:
     import argparse
-    ap = argparse.ArgumentParser(prog="doubledown", description=f"{APP_NAME}: verified card offload.")
+    ap = argparse.ArgumentParser(prog="python3 -m doubledown", description=f"{APP_NAME}: verified card offload.")
     ap.add_argument("--version", action="version", version=f"{APP_NAME} {VERSION}")
     ap.add_argument("--self-check", action="store_true", help="run a quick built-in offload test")
+    ap.add_argument("--stages", action="store_true", help="list pipeline stages and which are ready")
     ap.add_argument("source", nargs="?", type=Path)
     ap.add_argument("dest", nargs="*", type=Path, help="one or two destination folders")
     ap.add_argument("--label", help="folder name created in each destination (default: date_sourcename)")
@@ -498,6 +499,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     a = ap.parse_args(argv)
     if a.self_check:
         return self_check()
+    if a.stages:
+        from .pipeline import describe
+        print(describe())
+        return 0
     if not a.source or not a.dest:
         ap.error("give a source and at least one destination")
     if len(a.dest) > 2:

@@ -49,9 +49,10 @@ macOS may ask for access to removable volumes or folders the first time. The pro
 ## Command line
 
 ```sh
-python3 doubledown_core.py /Volumes/A001 /Volumes/RAID/Jobs /Volumes/Shuttle --label 2026-12-06_A001
-python3 doubledown_core.py --version
-python3 doubledown_core.py --self-check
+python3 -m doubledown /Volumes/A001 /Volumes/RAID/Jobs /Volumes/Shuttle --label 2026-12-06_A001
+python3 -m doubledown --version
+python3 -m doubledown --self-check
+python3 -m doubledown --stages      # which pipeline stages are built
 ```
 
 Exit code is 0 only on PASS.
@@ -77,8 +78,10 @@ Tests: `python3 -m unittest discover -s tests`
 
 ## Artwork
 
-Logo and app icon go in `assets/` (see [assets/README.md](assets/README.md)).
+Logo goes in `assets/logo/`, app icon in `assets/icon/` (see [assets/README.md](assets/README.md)).
 
-## Later
+## Project layout and plans
 
-Not in this version: folder templates, proxy transcodes (HAP Transcoder), adding the destination to shosho-mam's watched folders, and Premiere projects with selects bins.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): folder layout and how a run flows.
+- [docs/ROADMAP.md](docs/ROADMAP.md): the five pipeline stages. Offload is built; folder templates, proxies, shosho-mam hand-off and Premiere bins each have a planned slot in `doubledown/stages/`.
+- [docs/SAFETY.md](docs/SAFETY.md): rules every stage keeps.

@@ -1,9 +1,10 @@
 # PyInstaller spec - build with ./build_app.sh
 import os
 VERSION = open("VERSION").read().strip()
-ICON = "assets/AppIcon.icns" if os.path.exists("assets/AppIcon.icns") else None
-datas = [("VERSION", ".")] + [(f"assets/{n}", "assets") for n in ("logo.png", "AppIcon.png")
-                              if os.path.exists(f"assets/{n}")]
+ICON = "assets/icon/AppIcon.icns" if os.path.exists("assets/icon/AppIcon.icns") else None
+datas = [("VERSION", ".")] + [(f"assets/{d}/{n}", f"assets/{d}")
+                              for d, n in (("logo", "logo.png"), ("icon", "AppIcon.png"))
+                              if os.path.exists(f"assets/{d}/{n}")]
 
 a = Analysis(["app.py"], pathex=["."], datas=datas,
              excludes=["tkinter", "PySide6.QtQml", "PySide6.QtQuick",
