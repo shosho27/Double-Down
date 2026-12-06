@@ -1,0 +1,7 @@
+.venv/
+build/
+dist/
+Double Down.app/
+__pycache__/
+*.pyc
+.DS_Store
